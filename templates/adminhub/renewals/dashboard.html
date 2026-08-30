@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% load permission_tags %}
+{% block content %}
+<div class="page-header">
+  <div><h1>Renewal Dashboard</h1><p class="muted">Search, filter, and manage records.</p></div>
+  <div class="actions">{% if request.user|can_crud:"route:renewals:renewal_create" %}<a class="btn primary" href="{% url 'renewals:renewal_create' %}">Add Renewal</a>{% endif %}</div>
+</div>
+<div class="card table-card">
+{% if renewals %}
+  <table><thead><tr><th>Renewal Id</th><th>Partner</th><th>Customer</th><th>Expiry Date</th><th>Status</th><th>Action</th></tr></thead><tbody>
+  {% for obj in renewals %}<tr><td>{{ obj.renewal_id }}</td><td>{{ obj.partner }}</td><td>{{ obj.customer }}</td><td>{{ obj.expiry_date }}</td><td>{{ obj.status }}</td><td><div class="row-actions">
+    {% if request.user|can_crud:"route:renewals:renewal_admin_detail" %}<a class='btn ghost small' href='{% url "renewals:renewal_admin_detail" obj.pk %}'>Open</a>{% endif %}
+    {% if request.user|can_crud:"renewals.Renewal:change" %}<a class='btn secondary small' href='{% url "renewals:renewal_admin_detail" obj.pk %}'>Edit</a>{% endif %}
+    {% if request.user|can_crud:"renewals.Renewal:delete" %}<form class="inline-delete-form" method="post" action="{% url 'renewals:renewal_delete' obj.pk %}" onsubmit="return confirm('Delete this renewal?');">{% csrf_token %}<button class="btn danger small" type="submit">Delete</button></form>{% endif %}
+  </div></td></tr>{% endfor %}
+  </tbody></table>
+{% else %}{% include 'includes/empty_state.html' with title='No records found' description='No data has been added yet.' %}{% endif %}
+</div>
+{% endblock %}

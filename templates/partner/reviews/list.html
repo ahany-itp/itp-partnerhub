@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header"><div><h1>Monthly Reviews</h1><p class="muted">Search, filter, and manage records.</p></div></div>
+<div class="card table-card">
+{% if reviews %}
+  <table><thead><tr><th>Partner</th><th>Review Month</th><th>Status</th><th>Forecast Value</th><th>Action</th></tr></thead><tbody>
+  {% for obj in reviews %}<tr><td>{{ obj.partner }}</td><td>{{ obj.review_month }}</td><td>{{ obj.status }}</td><td>{{ obj.forecast_value }}</td><td></td></tr>{% endfor %}
+  </tbody></table>
+{% else %}
+  {% include 'includes/empty_state.html' with title='No records found' description='No data has been added yet.' %}
+{% endif %}
+</div>
+{% endblock %}

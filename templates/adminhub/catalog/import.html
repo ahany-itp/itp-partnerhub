@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<div class="page-header"><h1>Product Import</h1></div><div class="card"><p>Upload CSV or XLSX with columns: name, family, product_type.</p><form method="post" enctype="multipart/form-data">{% csrf_token %}<input type="file" name="file" required><button class="btn primary">Import</button></form></div>{% endblock %}

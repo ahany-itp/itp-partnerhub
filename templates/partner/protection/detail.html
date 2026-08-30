@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header"><div><h1>Protected Deal Detail</h1><p class="muted">Review protection scope and request an extension if needed.</p></div></div>
+<div class="detail-grid">
+  <div class="card"><h2>Summary</h2><pre class="object-dump">{{ protection }}</pre></div>
+  <div class="card"><h2>Request Extension</h2><form method="post" action="{% url 'deal_protection:request_extension' protection.pk %}" class="ph-form">{% csrf_token %}{% include 'includes/form.html' with form=extension_form %}<div class="form-actions"><button class="btn primary" type="submit">Request Extension</button></div></form></div>
+</div>
+{% endblock %}

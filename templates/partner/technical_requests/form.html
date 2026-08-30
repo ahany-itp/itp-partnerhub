@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}New Technical Request · ITP PartnerHub{% endblock %}
+{% block content %}
+<div class="page-header"><div><h1>New Technical Request</h1><p class="muted">Complete the required information and submit for IT Pillars review.</p></div></div>
+<form method="post" enctype="multipart/form-data" class="ph-form">{% csrf_token %}{% include 'includes/form.html' %}<div class="form-actions"><button class="btn primary" type="submit">Save</button></div></form>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% load permission_tags %}
+{% block content %}
+<div class="page-header">
+  <div><h1>Partner Tiers</h1><p class="muted">Search, filter, and manage records.</p></div>
+  <div class="actions">{% if request.user|can_crud:"route:partners_admin:tier_create" %}<a class="btn primary" href="{% url 'partners_admin:tier_create' %}">Add Tier</a>{% endif %}</div>
+</div>
+<div class="card table-card">
+{% if tiers %}
+  <table><thead><tr><th>Name</th><th>New License Discount</th><th>Renewal Margin</th><th>Annual Target</th><th>Active</th><th>Action</th></tr></thead><tbody>
+  {% for obj in tiers %}<tr><td>{{ obj.name }}</td><td>{{ obj.max_new_license_discount }}</td><td>{{ obj.max_renewal_margin }}</td><td>{{ obj.annual_target }}</td><td>{{ obj.is_active }}</td><td><div class="row-actions">
+    {% if request.user|can_crud:"route:partners_admin:tier_edit" %}<a class="btn secondary small" href="{% url 'partners_admin:tier_edit' obj.pk %}">Edit</a>{% endif %}
+    {% if request.user|can_crud:"partners.PartnerTier:delete" %}<form class="inline-delete-form" method="post" action="{% url 'partners_admin:tier_delete' obj.pk %}" onsubmit="return confirm('Delete this tier?');">{% csrf_token %}<button class="btn danger small" type="submit">Delete</button></form>{% endif %}
+  </div></td></tr>{% endfor %}
+  </tbody></table>
+{% else %}{% include 'includes/empty_state.html' with title='No records found' description='No data has been added yet.' %}{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% load permission_tags %}
+{% block content %}
+<div class="page-header">
+  <div><h1>Business Plans</h1><p class="muted">Search, filter, and manage records.</p></div>
+  <div class="actions">{% if request.user|can_crud:"route:partners:business_plan_create" %}<a class="btn primary" href="{% url 'partners:business_plan_create' %}">Add Business Plan</a>{% endif %}</div>
+</div>
+<div class="card table-card">
+{% if plans %}
+  <table><thead><tr><th>Version</th><th>Status</th><th>Expected Annual Revenue</th><th>Created At</th><th>Action</th></tr></thead><tbody>
+  {% for obj in plans %}<tr><td>{{ obj.version }}</td><td>{{ obj.status }}</td><td>{{ obj.expected_annual_revenue }}</td><td>{{ obj.created_at }}</td><td><div class="row-actions">
+    {% if request.user|can_crud:"route:partners:business_plan_detail" %}<a class='btn ghost small' href='{% url "partners:business_plan_detail" obj.pk %}'>Open</a>{% endif %}
+    {% if request.user|can_crud:"partners.PartnerBusinessPlan:change" %}<a class='btn secondary small' href='{% url "partners:business_plan_edit" obj.pk %}'>Edit</a>{% endif %}
+    {% if request.user|can_crud:"partners.PartnerBusinessPlan:delete" %}<form class="inline-delete-form" method="post" action="{% url 'partners:business_plan_delete' obj.pk %}" onsubmit="return confirm('Delete this business plan?');">{% csrf_token %}<button class="btn danger small" type="submit">Delete</button></form>{% endif %}
+  </div></td></tr>{% endfor %}
+  </tbody></table>
+{% else %}{% include 'includes/empty_state.html' with title='No records found' description='No data has been added yet.' %}{% endif %}
+</div>
+{% endblock %}

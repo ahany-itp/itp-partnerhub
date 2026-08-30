@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% load permission_tags %}
+{% block content %}
+<div class="page-header">
+  <div><h1>Products & Services</h1><p class="muted">Search, filter, and manage records.</p></div>
+  <div class="actions">
+    {% if request.user|can_crud:"route:catalog:product_create" %}<a class="btn primary" href="{% url 'catalog:product_create' %}">Add Product / Service</a>{% endif %}
+    {% if request.user|can_crud:"route:catalog:product_import" %}<a class="btn secondary" href="{% url 'catalog:product_import' %}">Import</a>{% endif %}
+  </div>
+</div>
+<div class="card table-card">
+{% if products %}
+  <table><thead><tr><th>Name</th><th>Family</th><th>Product Type</th><th>Margin Eligible</th><th>Is Active</th><th>Action</th></tr></thead><tbody>
+  {% for obj in products %}
+    <tr><td>{{ obj.name }}</td><td>{{ obj.family }}</td><td>{{ obj.product_type }}</td><td>{{ obj.margin_eligible }}</td><td>{{ obj.is_active }}</td><td><div class="row-actions">
+      {% if request.user|can_crud:"route:catalog:product_edit" %}<a class='btn ghost small' href='{% url "catalog:product_edit" obj.pk %}'>Open</a>{% endif %}
+      {% if request.user|can_crud:"catalog.ProductService:change" %}<a class='btn secondary small' href='{% url "catalog:product_edit" obj.pk %}'>Edit</a>{% endif %}
+      {% if request.user|can_crud:"catalog.ProductService:delete" %}<form class="inline-delete-form" method="post" action="{% url 'catalog:product_delete' obj.pk %}" onsubmit="return confirm('Delete this product/service?');">{% csrf_token %}<button class="btn danger small" type="submit">Delete</button></form>{% endif %}
+    </div></td></tr>
+  {% endfor %}
+  </tbody></table>
+{% else %}
+  {% include 'includes/empty_state.html' with title='No records found' description='No data has been added yet.' %}
+{% endif %}
+</div>
+{% endblock %}

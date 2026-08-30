@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header"><div><h1>Lead Review Detail</h1><p class="muted">Review the submitted lead and save the approval decision.</p></div></div>
+<div class="detail-grid">
+  <div class="card"><h2>Summary</h2><pre class="object-dump">{{ lead }}</pre></div>
+  <div class="card"><h2>Decision</h2><form method="post" action="{% url 'leads:lead_review_decision' lead.pk %}" class="ph-form">{% csrf_token %}{% include 'includes/form.html' %}<div class="form-actions"><button class="btn primary" type="submit">Save Decision</button></div></form></div>
+</div>
+{% endblock %}

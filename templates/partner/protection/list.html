@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% load permission_tags %}
+{% block content %}
+<div class="page-header"><div><h1>Protected Deals</h1><p class="muted">Search, filter, and manage records.</p></div></div>
+<div class="card table-card">
+{% if protections %}
+  <table><thead><tr><th>Partner</th><th>Customer</th><th>Status</th><th>Start Date</th><th>Expiry Date</th><th>Action</th></tr></thead><tbody>
+  {% for obj in protections %}<tr><td>{{ obj.partner }}</td><td>{{ obj.customer }}</td><td>{{ obj.status }}</td><td>{{ obj.start_date }}</td><td>{{ obj.expiry_date }}</td><td><div class="row-actions">
+    {% if request.user|can_crud:"route:deal_protection:protected_deal_detail" %}<a class='btn ghost small' href='{% url "deal_protection:protected_deal_detail" obj.pk %}'>Open</a>{% endif %}
+    {% if request.user|can_crud:"deal_protection.DealProtection:delete" %}<form class="inline-delete-form" method="post" action="{% url 'deal_protection:protected_deal_delete' obj.pk %}" onsubmit="return confirm('Delete this protected deal?');">{% csrf_token %}<button class="btn danger small" type="submit">Delete</button></form>{% endif %}
+  </div></td></tr>{% endfor %}
+  </tbody></table>
+{% else %}{% include 'includes/empty_state.html' with title='No records found' description='Protected deals are created after lead approval.' %}{% endif %}
+</div>
+{% endblock %}

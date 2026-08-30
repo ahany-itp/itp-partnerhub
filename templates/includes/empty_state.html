@@ -1,0 +1,11 @@
+<div class="empty-state {{ class|default:'' }}">
+  <div>
+    <div class="empty-icon">{{ icon|default:'◇' }}</div>
+    <h3>{{ title|default:'No records yet' }}</h3>
+    <p>{% firstof message description "Once records are created, they will appear here." %}</p>
+
+    {% if action_url and action_label %}
+      <a class="btn primary" href="{{ action_url }}">{{ action_label }}</a>
+    {% endif %}
+  </div>
+</div>

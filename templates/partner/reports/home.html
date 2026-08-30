@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header"><div><h1>Partner Reports</h1><p class="muted">Operational reporting and KPIs.</p></div></div>
+<div class="kpi-grid">
+  <div class="kpi-card"><span>Leads</span><strong>{{ lead_count|default:'—' }}</strong></div>
+  <div class="kpi-card"><span>Opportunities</span><strong>{{ opportunity_count|default:'—' }}</strong></div>
+  <div class="kpi-card"><span>Pricing</span><strong>{{ pricing_count|default:'—' }}</strong></div>
+  <div class="kpi-card"><span>Technical</span><strong>{{ technical_count|default:'—' }}</strong></div>
+  <div class="kpi-card"><span>Renewals</span><strong>{{ renewal_count|default:'—' }}</strong></div>
+  <div class="kpi-card"><span>Protected</span><strong>{{ protected_count|default:'—' }}</strong></div>
+</div>
+<div class="card"><h2>Report Output</h2><p>Use filters and exports in the next sprint to extend this reporting view.</p></div>
+{% endblock %}

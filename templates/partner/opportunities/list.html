@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% load permission_tags %}
+{% block content %}
+<div class="page-header"><div><h1>Opportunities</h1><p class="muted">Search, filter, and manage records.</p></div></div>
+<div class="card table-card">
+{% if opportunities %}
+  <table><thead><tr><th>Opportunity Id</th><th>Customer</th><th>Stage</th><th>Estimated Value</th><th>Expected Close Date</th><th>Action</th></tr></thead><tbody>
+  {% for obj in opportunities %}<tr><td>{{ obj.opportunity_id }}</td><td>{{ obj.customer }}</td><td>{{ obj.stage }}</td><td>{{ obj.estimated_value }}</td><td>{{ obj.expected_close_date }}</td><td><div class="row-actions">
+    {% if request.user|can_crud:"route:opportunities:opportunity_detail" %}<a class='btn ghost small' href='{% url "opportunities:opportunity_detail" obj.pk %}'>Open</a>{% endif %}
+    {% if request.user|can_crud:"opportunities.Opportunity:change" %}<a class='btn secondary small' href='{% url "opportunities:opportunity_detail" obj.pk %}'>Edit</a>{% endif %}
+    {% if request.user|can_crud:"opportunities.Opportunity:delete" %}<form class="inline-delete-form" method="post" action="{% url 'opportunities:opportunity_delete' obj.pk %}" onsubmit="return confirm('Delete this opportunity?');">{% csrf_token %}<button class="btn danger small" type="submit">Delete</button></form>{% endif %}
+  </div></td></tr>{% endfor %}
+  </tbody></table>
+{% else %}{% include 'includes/empty_state.html' with title='No records found' description='Opportunities are created when approved leads are converted.' %}{% endif %}
+</div>
+{% endblock %}

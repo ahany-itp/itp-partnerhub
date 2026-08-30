@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header"><div><h1>Protection Extension Requests</h1><p class="muted">Search, filter, and manage records.</p></div></div>
+<div class="card table-card">
+{% if requests %}
+  <table><thead><tr><th>Protection</th><th>Requested Days</th><th>Status</th><th>Created At</th><th>Action</th></tr></thead><tbody>
+  {% for obj in requests %}<tr><td>{{ obj.protection }}</td><td>{{ obj.requested_days }}</td><td>{{ obj.status }}</td><td>{{ obj.created_at }}</td><td></td></tr>{% endfor %}
+  </tbody></table>
+{% else %}
+  {% include 'includes/empty_state.html' with title='No records found' description='No data has been added yet.' %}
+{% endif %}
+</div>
+{% endblock %}

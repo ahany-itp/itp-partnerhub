@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header"><div><h1>Pricing Approval Detail</h1><p class="muted">Review the pricing request and save the commercial decision.</p></div></div>
+<div class="detail-grid">
+  <div class="card"><h2>Summary</h2><pre class="object-dump">{{ pricing }}</pre></div>
+  <div class="card"><h2>Decision</h2><form method="post" action="{% url 'pricing:pricing_decision' pricing.pk %}" class="ph-form">{% csrf_token %}{% include 'includes/form.html' %}<div class="form-actions"><button class="btn primary" type="submit">Save Decision</button></div></form></div>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% load permission_tags %}
+{% block content %}
+<div class="page-header"><div><h1>Pricing Approval Queue</h1><p class="muted">Search, filter, and manage records.</p></div></div>
+<div class="card table-card">
+{% if pricing_requests %}
+  <table><thead><tr><th>Request Id</th><th>Partner</th><th>Opportunity</th><th>Status</th><th>Requested Discount</th><th>Action</th></tr></thead><tbody>
+  {% for obj in pricing_requests %}<tr><td>{{ obj.request_id }}</td><td>{{ obj.partner }}</td><td>{{ obj.opportunity }}</td><td>{{ obj.status }}</td><td>{{ obj.requested_discount }}</td><td><div class="row-actions">
+    {% if request.user|can_crud:"route:pricing:pricing_approval_detail" %}<a class='btn ghost small' href='{% url "pricing:pricing_approval_detail" obj.pk %}'>Open</a>{% endif %}
+    {% if request.user|can_crud:"pricing.PricingRequest:change" %}<a class='btn secondary small' href='{% url "pricing:pricing_approval_detail" obj.pk %}'>Edit</a>{% endif %}
+    {% if request.user|can_crud:"pricing.PricingRequest:delete" %}<form class="inline-delete-form" method="post" action="{% url 'pricing:pricing_admin_delete' obj.pk %}" onsubmit="return confirm('Delete this pricing request?');">{% csrf_token %}<button class="btn danger small" type="submit">Delete</button></form>{% endif %}
+  </div></td></tr>{% endfor %}
+  </tbody></table>
+{% else %}{% include 'includes/empty_state.html' with title='No records found' description='No data has been added yet.' %}{% endif %}
+</div>
+{% endblock %}

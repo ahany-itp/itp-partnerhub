@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% load permission_tags %}
+{% block content %}
+<div class="page-header">
+  <div><h1>Resource Manager</h1><p class="muted">Search, filter, and manage records.</p></div>
+  <div class="actions">{% if request.user|can_crud:"route:resources:resource_upload" %}<a class="btn primary" href="{% url 'resources:resource_upload' %}">Add Resource</a>{% endif %}</div>
+</div>
+<div class="card table-card">
+{% if resources %}
+  <table><thead><tr><th>Title</th><th>Category</th><th>Is Published</th><th>Language</th><th>Action</th></tr></thead><tbody>
+  {% for obj in resources %}<tr><td>{{ obj.title }}</td><td>{{ obj.category }}</td><td>{{ obj.is_published }}</td><td>{{ obj.language }}</td><td><div class="row-actions">
+    {% if request.user|can_crud:"route:resources:resource_edit" %}<a class='btn ghost small' href='{% url "resources:resource_edit" obj.pk %}'>Open</a>{% endif %}
+    {% if request.user|can_crud:"resources.PartnerResource:change" %}<a class='btn secondary small' href='{% url "resources:resource_edit" obj.pk %}'>Edit</a>{% endif %}
+    {% if request.user|can_crud:"resources.PartnerResource:delete" %}<form class="inline-delete-form" method="post" action="{% url 'resources:resource_delete' obj.pk %}" onsubmit="return confirm('Delete this resource?');">{% csrf_token %}<button class="btn danger small" type="submit">Delete</button></form>{% endif %}
+  </div></td></tr>{% endfor %}
+  </tbody></table>
+{% else %}{% include 'includes/empty_state.html' with title='No records found' description='No data has been added yet.' %}{% endif %}
+</div>
+{% endblock %}

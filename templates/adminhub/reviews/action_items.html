@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% load permission_tags %}
+{% block content %}
+<div class="page-header"><div><h1>Review Action Items</h1><p class="muted">Search, filter, and manage records.</p></div></div>
+<div class="card table-card">
+{% if items %}
+  <table><thead><tr><th>Title</th><th>Review</th><th>Owner</th><th>Due Date</th><th>Status</th><th>Action</th></tr></thead><tbody>
+  {% for obj in items %}<tr><td>{{ obj.title }}</td><td>{{ obj.review }}</td><td>{{ obj.owner }}</td><td>{{ obj.due_date }}</td><td>{{ obj.status }}</td><td><div class="row-actions">
+    {% if request.user|can_crud:"reviews.ReviewActionItem:delete" %}<form class="inline-delete-form" method="post" action="{% url 'reviews:action_item_delete' obj.pk %}" onsubmit="return confirm('Delete this action item?');">{% csrf_token %}<button class="btn danger small" type="submit">Delete</button></form>{% endif %}
+  </div></td></tr>{% endfor %}
+  </tbody></table>
+{% else %}{% include 'includes/empty_state.html' with title='No records found' description='No data has been added yet.' %}{% endif %}
+</div>
+{% endblock %}

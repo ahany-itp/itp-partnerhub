@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header"><div><h1>Audit Logs</h1><p class="muted">Search, filter, and manage records.</p></div></div>
+<div class="card table-card">
+{% if logs %}
+  <table><thead><tr><th>Created At</th><th>User</th><th>Action</th><th>Object Type</th><th>Object Id</th><th>Action</th></tr></thead><tbody>
+  {% for obj in logs %}<tr><td>{{ obj.created_at }}</td><td>{{ obj.user }}</td><td>{{ obj.action }}</td><td>{{ obj.object_type }}</td><td>{{ obj.object_id }}</td><td></td></tr>{% endfor %}
+  </tbody></table>
+{% else %}
+  {% include 'includes/empty_state.html' with title='No records found' description='No data has been added yet.' %}
+{% endif %}
+</div>
+{% endblock %}

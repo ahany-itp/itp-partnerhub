@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header"><div><h1>{{ title }}</h1><p class="muted">Create or update a product family.</p></div><a class="btn ghost" href="{% url 'catalog:product_family_list' %}">Back</a></div>
+<div class="form-card"><form method="post" class="ph-form">{% csrf_token %}{% include 'includes/form.html' with form=form %}<div class="form-actions actions"><button class="btn primary" type="submit">Save</button><a class="btn ghost" href="{% url 'catalog:product_family_list' %}">Cancel</a></div></form></div>
+{% endblock %}

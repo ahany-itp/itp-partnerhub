@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% load permission_tags %}
+{% block content %}
+<div class="page-header"><div><h1>Resource Center</h1><p class="muted">Search, filter, and manage records.</p></div></div>
+<div class="card table-card">
+{% if resources %}
+  <table><thead><tr><th>Title</th><th>Category</th><th>Version</th><th>Language</th><th>Action</th></tr></thead><tbody>
+  {% for obj in resources %}<tr><td>{{ obj.title }}</td><td>{{ obj.category }}</td><td>{{ obj.version }}</td><td>{{ obj.language }}</td><td><div class="row-actions">
+    {% if request.user|can_crud:"route:resources:resource_detail" %}<a class='btn ghost small' href='{% url "resources:resource_detail" obj.pk %}'>Open</a>{% endif %}
+    {% if request.user|can_crud:"route:resources:resource_download" %}<a class='btn secondary small' href='{% url "resources:resource_download" obj.pk %}'>Download</a>{% endif %}
+  </div></td></tr>{% endfor %}
+  </tbody></table>
+{% else %}{% include 'includes/empty_state.html' with title='No records found' description='No data has been added yet.' %}{% endif %}
+</div>
+{% endblock %}

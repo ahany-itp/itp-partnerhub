@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% load permission_tags %}
+{% block content %}
+<div class="page-header">
+  <div><h1>Users</h1><p class="muted">Search, filter, and manage user accounts and access.</p></div>
+  <div class="actions">
+    {% if request.user|can_crud:"route:accounts:internal_user_create" %}<a class="btn primary" href="{% url 'accounts:internal_user_create' %}">Add User</a>{% endif %}
+    {% if request.user.is_superuser or request.user.role == "super_admin" %}<a class="btn secondary" href="{% url 'accounts:permission_matrix' %}">CRUD Permissions</a>{% endif %}
+  </div>
+</div>
+<div class="card table-card">
+{% if users %}
+  <table><thead><tr><th>Email</th><th>Role</th><th>Partner</th><th>Is Active</th><th>Last Login</th><th>Action</th></tr></thead><tbody>
+  {% for obj in users %}<tr><td>{{ obj.email }}</td><td>{{ obj.get_role_display }}</td><td>{{ obj.partner }}</td><td>{{ obj.is_active }}</td><td>{{ obj.last_login }}</td><td><div class="row-actions">
+    {% if request.user|can_crud:"route:accounts:internal_user_edit" %}<a class='btn secondary small' href='{% url "accounts:internal_user_edit" obj.pk %}'>Edit</a>{% endif %}
+    {% if request.user|can_crud:"accounts.User:delete" and obj != request.user %}<form class="inline-delete-form" method="post" action="{% url 'accounts:internal_user_delete' obj.pk %}" onsubmit="return confirm('Delete this user?');">{% csrf_token %}<button class="btn danger small" type="submit">Delete</button></form>{% endif %}
+  </div></td></tr>{% endfor %}
+  </tbody></table>
+{% else %}{% include 'includes/empty_state.html' with title='No records found' description='No data has been added yet.' %}{% endif %}
+</div>
+{% endblock %}

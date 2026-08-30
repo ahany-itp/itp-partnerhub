@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header"><div><h1>Notification Templates</h1><p class="muted">Search, filter, and manage records.</p></div></div>
+<div class="card table-card">
+{% if templates %}
+  <table><thead><tr><th>Event Key</th><th>Subject</th><th>Is Active</th><th>Action</th></tr></thead><tbody>
+  {% for obj in templates %}<tr><td>{{ obj.event_key }}</td><td>{{ obj.subject }}</td><td>{{ obj.is_active }}</td><td></td></tr>{% endfor %}
+  </tbody></table>
+{% else %}
+  {% include 'includes/empty_state.html' with title='No records found' description='No data has been added yet.' %}
+{% endif %}
+</div>
+{% endblock %}

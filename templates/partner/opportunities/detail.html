@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header"><div><h1>Opportunity Detail</h1><p class="muted">Update the opportunity stage and add activity notes.</p></div></div>
+<div class="detail-grid">
+  <div class="card"><h2>Summary</h2><pre class="object-dump">{{ opportunity }}</pre></div>
+  <div class="card"><h2>Update Opportunity</h2><form method="post" action="{% url 'opportunities:opportunity_update' opportunity.pk %}" class="ph-form">{% csrf_token %}{% include 'includes/form.html' with form=update_form %}<div class="form-actions"><button class="btn primary" type="submit">Save Update</button></div></form></div>
+  <div class="card"><h2>Add Activity</h2><form method="post" action="{% url 'opportunities:opportunity_add_activity' opportunity.pk %}" class="ph-form">{% csrf_token %}{% include 'includes/form.html' with form=activity_form %}<div class="form-actions"><button class="btn secondary" type="submit">Add Activity</button></div></form></div>
+</div>
+{% endblock %}

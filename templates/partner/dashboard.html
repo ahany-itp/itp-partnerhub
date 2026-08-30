@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header"><div><h1>Partner Dashboard</h1><p class="muted">Welcome {{ request.user.get_full_name|default:request.user.email }}.</p></div><a class="btn primary" href="{% url 'leads:lead_create' %}">Register New Lead</a></div>
+<div class="kpi-grid">
+  <div class="kpi-card"><span>Registered Leads</span><strong>{{ lead_count }}</strong></div>
+  <div class="kpi-card"><span>Opportunities</span><strong>{{ opportunity_count }}</strong></div>
+  <div class="kpi-card"><span>Protected Deals</span><strong>{{ protected_count }}</strong></div>
+  <div class="kpi-card"><span>Pricing Pending</span><strong>{{ pricing_pending }}</strong></div>
+  <div class="kpi-card"><span>Technical Pending</span><strong>{{ technical_pending }}</strong></div>
+  <div class="kpi-card"><span>Renewals</span><strong>{{ renewal_count }}</strong></div>
+</div>
+<div class="card"><h2>{{ partner.name }}</h2><p>Tier: <span class="badge">{{ partner.tier|default:'Not assigned' }}</span></p><p>Status: <span class="badge">{{ partner.get_status_display }}</span></p></div>
+{% endblock %}

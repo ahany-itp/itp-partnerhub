@@ -1,0 +1,54 @@
+{% load static permission_tags %}
+<aside class="sidebar">
+  <a class="brand" href="{% url 'accounts:dashboard_redirect' %}">
+    <img src="{% static 'images/logo-horizontal.png' %}" alt="IT Pillars" class="brand-logo">
+    <span class="brand-text">PartnerHub<small>Deal protection platform</small></span>
+  </a>
+
+  {% if request.user.is_authenticated and request.user.is_internal %}
+    <div class="sidebar-section-title">Workspace</div>
+    <nav class="nav-group">
+      {% if request.user|can_crud:"route:partners_admin:admin_dashboard" %}<a class="nav-link" href="{% url 'partners_admin:admin_dashboard' %}"><span>D</span>Dashboard</a>{% endif %}
+      {% if request.user|can_crud:"route:partners_admin:partner_application_queue" %}<a class="nav-link" href="{% url 'partners_admin:partner_application_queue' %}"><span>A</span>Applications</a>{% endif %}
+      {% if request.user|can_crud:"route:partners_admin:partner_directory" %}<a class="nav-link" href="{% url 'partners_admin:partner_directory' %}"><span>P</span>Partners</a>{% endif %}
+      {% if request.user|can_crud:"route:leads:lead_review_queue" %}<a class="nav-link" href="{% url 'leads:lead_review_queue' %}"><span>L</span>Lead Review</a>{% endif %}
+      {% if request.user|can_crud:"route:deal_protection:admin_protection_registry" %}<a class="nav-link" href="{% url 'deal_protection:admin_protection_registry' %}"><span>DP</span>Deal Protection</a>{% endif %}
+      {% if request.user|can_crud:"route:opportunities:admin_pipeline" %}<a class="nav-link" href="{% url 'opportunities:admin_pipeline' %}"><span>O</span>Opportunities</a>{% endif %}
+      {% if request.user|can_crud:"route:pricing:pricing_approval_queue" %}<a class="nav-link" href="{% url 'pricing:pricing_approval_queue' %}"><span>PR</span>Pricing</a>{% endif %}
+      {% if request.user|can_crud:"route:technical_requests:technical_request_board" %}<a class="nav-link" href="{% url 'technical_requests:technical_request_board' %}"><span>T</span>Technical Requests</a>{% endif %}
+      {% if request.user|can_crud:"route:renewals:renewal_dashboard" %}<a class="nav-link" href="{% url 'renewals:renewal_dashboard' %}"><span>R</span>Renewals</a>{% endif %}
+      {% if request.user|can_crud:"route:reviews:admin_reviews_dashboard" %}<a class="nav-link" href="{% url 'reviews:admin_reviews_dashboard' %}"><span>MR</span>Monthly Reviews</a>{% endif %}
+    </nav>
+
+    <div class="sidebar-section-title">Admin</div>
+    <nav class="nav-group">
+      {% if request.user|can_crud:"route:catalog:dashboard" %}<a class="nav-link" href="{% url 'catalog:dashboard' %}"><span>C</span>Catalog</a>{% endif %}
+      {% if request.user|can_crud:"route:leads:customer_list" %}<a class="nav-link" href="{% url 'leads:customer_list' %}"><span>CU</span>Customers</a>{% endif %}
+      {% if request.user|can_crud:"route:resources:resource_manager" %}<a class="nav-link" href="{% url 'resources:resource_manager' %}"><span>RS</span>Resources</a>{% endif %}
+      {% if request.user|can_crud:"route:reports:admin_reports" %}<a class="nav-link" href="{% url 'reports:admin_reports' %}"><span>RP</span>Reports</a>{% endif %}
+      {% if request.user|can_crud:"route:accounts:internal_user_list" %}<a class="nav-link" href="{% url 'accounts:internal_user_list' %}"><span>U</span>Users</a>{% endif %}
+      {% if request.user.is_superuser or request.user.role == "super_admin" %}<a class="nav-link" href="{% url 'accounts:permission_matrix' %}"><span>PM</span>Permissions</a>{% endif %}
+      {% if request.user|can_crud:"route:audit:audit_log_list" %}<a class="nav-link" href="{% url 'audit:audit_log_list' %}"><span>AU</span>Audit Logs</a>{% endif %}
+    </nav>
+  {% else %}
+    <div class="sidebar-section-title">Partner Portal</div>
+    <nav class="nav-group">
+      {% if request.user|can_crud:"route:partners:partner_dashboard" %}<a class="nav-link" href="{% url 'partners:partner_dashboard' %}"><span>D</span>Dashboard</a>{% endif %}
+      {% if request.user|can_crud:"route:leads:lead_list" %}<a class="nav-link" href="{% url 'leads:lead_list' %}"><span>L</span>Leads</a>{% endif %}
+      {% if request.user|can_crud:"route:opportunities:opportunity_list" %}<a class="nav-link" href="{% url 'opportunities:opportunity_list' %}"><span>O</span>Opportunities</a>{% endif %}
+      {% if request.user|can_crud:"route:deal_protection:protected_deal_list" %}<a class="nav-link" href="{% url 'deal_protection:protected_deal_list' %}"><span>DP</span>Protected Deals</a>{% endif %}
+      {% if request.user|can_crud:"route:pricing:pricing_request_list" %}<a class="nav-link" href="{% url 'pricing:pricing_request_list' %}"><span>PR</span>Pricing Requests</a>{% endif %}
+      {% if request.user|can_crud:"route:technical_requests:technical_request_list" %}<a class="nav-link" href="{% url 'technical_requests:technical_request_list' %}"><span>T</span>Technical Requests</a>{% endif %}
+      {% if request.user|can_crud:"route:renewals:renewal_list" %}<a class="nav-link" href="{% url 'renewals:renewal_list' %}"><span>R</span>Renewals</a>{% endif %}
+      {% if request.user|can_crud:"route:resources:resource_center" %}<a class="nav-link" href="{% url 'resources:resource_center' %}"><span>RS</span>Resources</a>{% endif %}
+      {% if request.user|can_crud:"route:reports:partner_reports" %}<a class="nav-link" href="{% url 'reports:partner_reports' %}"><span>RP</span>Reports</a>{% endif %}
+    </nav>
+
+    <div class="sidebar-section-title">Company</div>
+    <nav class="nav-group">
+      {% if request.user|can_crud:"route:partners:partner_profile" %}<a class="nav-link" href="{% url 'partners:partner_profile' %}"><span>CP</span>Company Profile</a>{% endif %}
+      {% if request.user|can_crud:"route:partners:business_plan" %}<a class="nav-link" href="{% url 'partners:business_plan' %}"><span>BP</span>Business Plan</a>{% endif %}
+      {% if request.user|can_crud:"route:partners:public_profile" %}<a class="nav-link" href="{% url 'partners:public_profile' %}"><span>WV</span>Website Visibility</a>{% endif %}
+    </nav>
+  {% endif %}
+</aside>

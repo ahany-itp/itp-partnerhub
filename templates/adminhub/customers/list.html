@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% load permission_tags %}
+{% block content %}
+<div class="page-header">
+  <div><h1>Customers</h1><p class="muted">Search, filter, and manage records.</p></div>
+  <div class="actions">{% if request.user|can_crud:"route:leads:customer_create" %}<a class="btn primary" href="{% url 'leads:customer_create' %}">Add Customer</a>{% endif %}{% if request.user|can_crud:"route:leads:customer_merge" %}<a class="btn secondary" href="{% url 'leads:customer_merge' %}">Merge Customers</a>{% endif %}</div>
+</div>
+<div class="card table-card">
+{% if customers %}
+  <table><thead><tr><th>Name</th><th>Domain</th><th>Industry</th><th>City</th><th>Action</th></tr></thead><tbody>
+  {% for obj in customers %}<tr><td>{{ obj.name }}</td><td>{{ obj.domain }}</td><td>{{ obj.industry }}</td><td>{{ obj.city }}</td><td><div class="row-actions">
+    {% if request.user|can_crud:"route:leads:customer_detail" %}<a class='btn ghost small' href='{% url "leads:customer_detail" obj.pk %}'>Open</a>{% endif %}
+    {% if request.user|can_crud:"leads.CustomerAccount:change" %}<a class='btn secondary small' href='{% url "leads:customer_edit" obj.pk %}'>Edit</a>{% endif %}
+    {% if request.user|can_crud:"leads.CustomerAccount:delete" %}<form class="inline-delete-form" method="post" action="{% url 'leads:customer_delete' obj.pk %}" onsubmit="return confirm('Delete this customer?');">{% csrf_token %}<button class="btn danger small" type="submit">Delete</button></form>{% endif %}
+  </div></td></tr>{% endfor %}
+  </tbody></table>
+{% else %}{% include 'includes/empty_state.html' with title='No records found' description='No data has been added yet.' %}{% endif %}
+</div>
+{% endblock %}

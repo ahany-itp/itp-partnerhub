@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header"><div><h1>Company Profile</h1><p class="muted">Keep your partner information current for IT Pillars review.</p></div><a class="btn secondary" href="{% url 'partners:partner_documents' %}">Documents</a></div>
+<div class="detail-grid"><div class="card"><h2>{{ partner.name }}</h2><p><strong>Partner ID:</strong> {{ partner.partner_id }}</p><p><strong>Tier:</strong> <span class="badge">{{ partner.tier|default:'Not assigned' }}</span></p><p><strong>Status:</strong> <span class="badge">{{ partner.get_status_display }}</span></p><p><strong>Website:</strong> {{ partner.website }}</p><p><strong>Location:</strong> {{ partner.country }} {{ partner.city }}</p></div><div class="card"><h2>Edit Profile</h2><form method="post" enctype="multipart/form-data" class="ph-form">{% csrf_token %}{% include 'includes/form.html' %}<div class="form-actions"><button class="btn primary" type="submit">Save</button></div></form></div></div>
+{% endblock %}

@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header"><div><h1>Partner Application</h1><p class="muted">Review applicant details and make a decision.</p></div></div>
+<div class="detail-grid"><div class="card"><h2>{{ application.company_name }}</h2><p><strong>Main contact:</strong> {{ application.main_contact_name }} · {{ application.main_contact_email }}</p><p><strong>Country:</strong> {{ application.country }} / {{ application.city }}</p><p><strong>Solution focus:</strong> {{ application.solution_focus }}</p><p><strong>Target market:</strong> {{ application.target_industries }}</p><p><strong>Business plan:</strong> {{ application.business_plan_summary }}</p><p><strong>Status:</strong> <span class="badge">{{ application.get_status_display }}</span></p></div><div class="card"><h2>Decision</h2><form method="post" action="{% url 'partners_admin:partner_application_decision' application.pk %}">{% csrf_token %}{{ form.as_p }}<button class="btn primary">Save Decision</button></form></div></div>
+{% endblock %}

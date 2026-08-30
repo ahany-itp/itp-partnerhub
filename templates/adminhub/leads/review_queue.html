@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% load permission_tags %}
+{% block content %}
+<div class="page-header"><div><h1>Lead Review Queue</h1><p class="muted">Search, filter, and manage records.</p></div></div>
+<div class="card table-card">
+{% if leads %}
+  <table><thead><tr><th>Lead Id</th><th>Partner</th><th>Customer</th><th>Status</th><th>Estimated Value</th><th>Action</th></tr></thead><tbody>
+  {% for obj in leads %}<tr><td>{{ obj.lead_id }}</td><td>{{ obj.partner }}</td><td>{{ obj.customer }}</td><td>{{ obj.status }}</td><td>{{ obj.estimated_value }}</td><td><div class="row-actions">
+    {% if request.user|can_crud:"route:leads:lead_review_detail" %}<a class='btn ghost small' href='{% url "leads:lead_review_detail" obj.pk %}'>Open</a>{% endif %}
+    {% if request.user|can_crud:"leads.Lead:change" %}<a class='btn secondary small' href='{% url "leads:lead_review_detail" obj.pk %}'>Edit</a>{% endif %}
+    {% if request.user|can_crud:"leads.Lead:delete" %}<form class="inline-delete-form" method="post" action="{% url 'leads:lead_admin_delete' obj.pk %}" onsubmit="return confirm('Delete this lead?');">{% csrf_token %}<button class="btn danger small" type="submit">Delete</button></form>{% endif %}
+  </div></td></tr>{% endfor %}
+  </tbody></table>
+{% else %}{% include 'includes/empty_state.html' with title='No records found' description='No data has been added yet.' %}{% endif %}
+</div>
+{% endblock %}

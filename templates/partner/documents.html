@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Partner Documents · ITP PartnerHub{% endblock %}
+{% block content %}
+<div class="page-header"><div><h1>Partner Documents</h1><p class="muted">Upload and track company profile, registration, certificates, and authorization documents.</p></div></div>
+<div class="detail-grid">
+  <div class="card"><h2>Upload Document</h2><form method="post" enctype="multipart/form-data" class="ph-form">{% csrf_token %}{% include 'includes/form.html' %}<div class="form-actions"><button class="btn primary" type="submit">Upload Document</button></div></form></div>
+  <div class="card"><h2>Uploaded Documents</h2>{% if documents %}<table class="data-table"><thead><tr><th>Type</th><th>Status</th><th>Expiry Date</th><th>Uploaded</th></tr></thead><tbody>{% for document in documents %}<tr><td>{{ document.get_document_type_display }}</td><td><span class="badge">{{ document.get_status_display }}</span></td><td>{{ document.expiry_date|default:'-' }}</td><td>{{ document.created_at|date:'Y-m-d' }}</td></tr>{% endfor %}</tbody></table>{% else %}{% include 'includes/empty_state.html' with title='No documents yet' message='Upload your company documents for IT Pillars review.' %}{% endif %}</div>
+</div>
+{% endblock %}

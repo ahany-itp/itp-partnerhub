@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header"><div><h1>Catalog Dashboard</h1><p class="muted">Manage product families, products, services, support packages, and import files.</p></div><a class="btn primary" href="{% url 'catalog:product_create' %}">Add Product</a></div>
+<div class="kpi-grid"><div class="kpi-card"><span>Families</span><strong>{{ families_count }}</strong></div><div class="kpi-card"><span>Products</span><strong>{{ products_count }}</strong></div><div class="kpi-card"><span>Support Packages</span><strong>{{ support_packages_count }}</strong></div></div>
+<div class="card"><div class="actions"><a class="btn secondary" href="{% url 'catalog:product_family_list' %}">Families</a><a class="btn secondary" href="{% url 'catalog:product_list' %}">Products</a><a class="btn secondary" href="{% url 'catalog:support_package_list' %}">Support Packages</a><a class="btn secondary" href="{% url 'catalog:product_import' %}">Import</a></div></div>
+{% endblock %}

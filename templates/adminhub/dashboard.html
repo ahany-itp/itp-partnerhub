@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header"><div><h1>Admin Dashboard</h1><p class="muted">IT Pillars partner ecosystem overview.</p></div></div>
+<div class="kpi-grid">
+  <div class="kpi-card"><span>Partners</span><strong>{{ partners_count }}</strong></div>
+  <div class="kpi-card"><span>Pending Applications</span><strong>{{ pending_applications }}</strong></div>
+  <div class="kpi-card"><span>Lead Queue</span><strong>{{ lead_queue }}</strong></div>
+  <div class="kpi-card"><span>Protected Deals</span><strong>{{ protected_count }}</strong></div>
+  <div class="kpi-card"><span>Pricing Queue</span><strong>{{ pricing_queue }}</strong></div>
+  <div class="kpi-card"><span>Technical Queue</span><strong>{{ technical_queue }}</strong></div>
+</div>
+<div class="card"><h2>Quick Actions</h2><div class="actions"><a class="btn primary" href="{% url 'leads:lead_review_queue' %}">Review Leads</a><a class="btn secondary" href="{% url 'partners_admin:partner_application_queue' %}">Partner Applications</a><a class="btn secondary" href="{% url 'pricing:pricing_approval_queue' %}">Pricing Queue</a></div></div>
+{% endblock %}

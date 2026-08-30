@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% block title %}CRUD Permission Matrix · ITP PartnerHub{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>CRUD Permission Matrix</h1>
+    <p class="muted">Control Create, Read, Update and Delete options for each role and business object.</p>
+  </div>
+  <div class="actions">
+    <a class="btn secondary" href="{% url 'accounts:internal_user_list' %}">Back to Users</a>
+  </div>
+</div>
+
+<div class="card">
+  <h2>How this works</h2>
+  <p class="muted">
+    Each row is a system business object. Each role has four options:
+    <strong>Create</strong>, <strong>Read</strong>, <strong>Update</strong>, and <strong>Delete</strong>.
+    These permissions are enforced on the server by the CRUD middleware and are also available to templates for hiding actions.
+  </p>
+</div>
+
+<form method="post" class="ph-form">
+  {% csrf_token %}
+  <div class="card table-card permission-matrix-card">
+    <div class="table-scroll">
+      <table class="permission-matrix-table">
+        <thead>
+          <tr>
+            <th>System Object</th>
+            {% for role in roles %}
+              <th>{{ role.label }}<br><small>Create · Read · Update · Delete</small></th>
+            {% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in rows %}
+            <tr>
+              <td>
+                <strong>{{ row.item.verbose_name }}</strong><br>
+                <small class="muted">{{ row.item.model_label }}</small>
+              </td>
+              {% for cell in row.role_cells %}
+                <td>
+                  <div class="crud-checkbox-grid" aria-label="{{ row.item.model_label }} permissions for {{ cell.role.label }}">
+                    {% for operation in cell.operations %}
+                      <label class="crud-checkbox" title="{{ operation.label }} {{ row.item.verbose_name }}">
+                        <input type="checkbox" name="{{ operation.field_name }}" {% if operation.checked %}checked{% endif %}>
+                        <span>{{ operation.label|slice:':1' }}</span>
+                      </label>
+                    {% endfor %}
+                  </div>
+                </td>
+              {% endfor %}
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="form-actions sticky-actions">
+    <button class="btn primary" type="submit">Save CRUD Permissions</button>
+  </div>
+</form>
+
+<style>
+  .table-scroll { overflow-x: auto; }
+  .permission-matrix-table { min-width: 1400px; }
+  .permission-matrix-table th, .permission-matrix-table td { vertical-align: top; }
+  .permission-matrix-table th:first-child, .permission-matrix-table td:first-child { position: sticky; left: 0; background: var(--surface, #fff); z-index: 2; min-width: 220px; }
+  .crud-checkbox-grid { display: grid; grid-template-columns: repeat(4, minmax(34px, 1fr)); gap: 6px; }
+  .crud-checkbox { display: inline-flex; align-items: center; justify-content: center; gap: 4px; border: 1px solid var(--border, #dde3ea); border-radius: 8px; padding: 6px; cursor: pointer; background: #fff; }
+  .crud-checkbox input { margin: 0; }
+  .crud-checkbox span { font-size: 12px; font-weight: 700; }
+  .sticky-actions { position: sticky; bottom: 0; background: var(--surface, #fff); border-top: 1px solid var(--border, #dde3ea); padding-top: 16px; }
+</style>
+{% endblock %}

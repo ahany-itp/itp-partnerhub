@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Terms & Conditions · ITP PartnerHub{% endblock %}
+{% block content %}
+  <div class="page-header"><div><h1>Terms & Conditions</h1><p class="muted">Secure access for ITP PartnerHub.</p></div></div>
+  {% if form %}<form method="post" enctype="multipart/form-data" class="ph-form">{% csrf_token %}{% include 'includes/form.html' %}<div class="form-actions"><button class="btn primary" type="submit">Save</button></div></form>{% else %}<div class="card"><p>The action has been completed.</p><a class="btn primary" href="{% url 'accounts:login' %}">Back to login</a></div>{% endif %}
+{% endblock %}
