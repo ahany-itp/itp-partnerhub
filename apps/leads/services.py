@@ -83,36 +83,62 @@ def detect_duplicate_leads(lead):
 
 @transaction.atomic
 def approve_lead(lead, reviewer, protection_days=90, note=""):
-    old_status = lead.status
-    lead.status = Lead.Status.PROTECTED
-    lead.reviewed_at = timezone.now()
-    lead.review_notes = note
-    lead.updated_by = reviewer
-    lead.save(update_fields=["status", "reviewed_at", "review_notes", "updated_by", "updated_at"])
-    LeadStatusHistory.objects.create(lead=lead, old_status=old_status, new_status=lead.status, changed_by=reviewer, note=note)
+    """Approve exactly once per lead; safely reuse previously created records.
 
-    opportunity = Opportunity.objects.create(
+    Locking the Lead makes concurrent approval requests serialize. Both related
+    objects are unique per Lead, so repeated approval must not create them again.
+    """
+    # Re-read from the database to avoid making decisions on a stale view object.
+    lead = Lead.objects.select_for_update().get(pk=lead.pk)
+
+    opportunity = Opportunity.objects.filter(lead=lead).first()
+    if opportunity is None:
+        opportunity = Opportunity.objects.create(
+            lead=lead,
+            partner=lead.partner,
+            customer=lead.customer,
+            primary_product=lead.product,
+            solution_family=lead.solution_family,
+            estimated_value=lead.estimated_value,
+            expected_close_date=lead.expected_close_date,
+            stage=Opportunity.Stage.LEAD_APPROVED,
+            created_by=reviewer,
+            updated_by=reviewer,
+        )
+
+    # Keep existing expiry dates, extensions, status and related records intact.
+    # If an opportunity was created manually, approving it can still create the
+    # missing deal-protection record without duplicating the opportunity.
+    DealProtection.objects.get_or_create(
         lead=lead,
-        partner=lead.partner,
-        customer=lead.customer,
-        primary_product=lead.product,
-        solution_family=lead.solution_family,
-        estimated_value=lead.estimated_value,
-        expected_close_date=lead.expected_close_date,
-        stage=Opportunity.Stage.LEAD_APPROVED,
-        created_by=reviewer,
-        updated_by=reviewer,
+        defaults={
+            "opportunity": opportunity,
+            "partner": lead.partner,
+            "customer": lead.customer,
+            "solution_family": lead.solution_family,
+            "protection_days": protection_days,
+            "created_by": reviewer,
+            "updated_by": reviewer,
+        },
     )
-    DealProtection.objects.create(
-        lead=lead,
-        opportunity=opportunity,
-        partner=lead.partner,
-        customer=lead.customer,
-        solution_family=lead.solution_family,
-        protection_days=protection_days,
-        created_by=reviewer,
-        updated_by=reviewer,
-    )
+
+    # Do not add a second identical status-history entry on a repeat click.
+    # Do not regress a converted lead back to Protected.
+    if lead.status not in (Lead.Status.PROTECTED, Lead.Status.CONVERTED):
+        old_status = lead.status
+        lead.status = Lead.Status.PROTECTED
+        lead.reviewed_at = timezone.now()
+        lead.review_notes = note
+        lead.updated_by = reviewer
+        lead.save(update_fields=["status", "reviewed_at", "review_notes", "updated_by", "updated_at"])
+        LeadStatusHistory.objects.create(
+            lead=lead,
+            old_status=old_status,
+            new_status=lead.status,
+            changed_by=reviewer,
+            note=note,
+        )
+
     return opportunity
 
 
